@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade de Digitação - Animais</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; }
+    h1 { text-align: center; }
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin: 30px auto;
+      max-width: 900px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 28px 18px;
+      text-align: center;
+      width: 130px;
+      transition: background 0.3s;
+    }
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    .show-btn {
+      background: #008cff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-bottom: 7px;
+    }
+    .show-btn:hover {
+      background: #005fa3;
+    }
+    .answer {
+      margin: 7px 0 10px 0;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #333;
+      display: none;
+    }
+    .correct { background: #d4edda; }
+    .wrong { background: #f8d7da; }
+    .result {
+      font-weight: bold;
+      margin-top: 5px;
+      color: #217a31;
+    }
+  </style>
+</head>
+<body>
+  <h1>Atividade de Digitação - Animais 🐾</h1>
+  <div class="card-container" id="cards"></div>
+
+  <script>
+    const animals = [
+      { emoji: '🐶', nome: 'cachorro' },
+      { emoji: '🐱', nome: 'gato' },
+      { emoji: '🐰', nome: 'coelho' },
+      { emoji: '🦁', nome: 'leão' },
+      { emoji: '🐮', nome: 'vaca' },
+      { emoji: '🐷', nome: 'porco' },
+      { emoji: '🐔', nome: 'galinha' },
+      { emoji: '🐴', nome: 'cavalo' },
+      { emoji: '🐵', nome: 'macaco' },
+      { emoji: '🐟', nome: 'peixe' },
+      { emoji: '🦆', nome: 'pato' },
+      { emoji: '🐸', nome: 'sapo' },
+      { emoji: '🐢', nome: 'tartaruga' },
+      { emoji: '🦉', nome: 'coruja' },
+      { emoji: '🦜', nome: 'papagaio' },
+      { emoji: '🐻', nome: 'urso' }
+    ];
+
+    const cardsDiv = document.getElementById('cards');
+
+    animals.forEach((animal, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="emoji">${animal.emoji}</div>
+        <button type="button" class="show-btn" id="show-btn-${i}">Mostrar</button>
+        <div class="answer" id="answer-${i}">${animal.nome}</div>
+        <input type="text" placeholder="Digite o nome..." id="input-${i}" autocomplete="off" />
+        <div class="result" id="result-${i}"></div>
+      `;
+      cardsDiv.appendChild(card);
+
+      const input = card.querySelector('input');
+      input.addEventListener('input', () => {
+        const answer = input.value.trim().toLowerCase();
+        if (answer === animal.nome) {
+          card.classList.add('correct');
+          card.classList.remove('wrong');
+          card.querySelector('.result').textContent = "Correto!";
+        } else if (answer.length > 0) {
+          card.classList.add('wrong');
+          card.classList.remove('correct');
+          card.querySelector('.result').textContent = "";
+        } else {
+          card.classList.remove('correct', 'wrong');
+          card.querySelector('.result').textContent = "";
+        }
+      });
+
+      const showBtn = card.querySelector('.show-btn');
+      const answerDiv = card.querySelector('.answer');
+      showBtn.addEventListener('click', () => {
+        answerDiv.style.display = (answerDiv.style.display === 'none' || answerDiv.style.display === '') ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
